@@ -1,25 +1,51 @@
 {
   "name": "localcrm",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Local CRM with Apollo integration",
+  "main": "electron.js",
   "scripts": {
     "start": "node server/index.js",
-    "dev": "nodemon server/index.js"
+    "dev": "nodemon server/index.js",
+    "electron": "concurrently \"npm run dev\" \"wait-on http://localhost:5000 && cd client && npm start\" \"wait-on http://localhost:3000 && electron .\"",
+    "build": "cd client && npm run build",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:mac": "npm run build && electron-builder --mac"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "axios": "^1.13.5",
-    "better-sqlite3": "^12.6.2",
-    "cors": "^2.8.6",
-    "dotenv": "^17.3.1",
-    "express": "^5.2.1",
-    "node-cron": "^4.2.1"
+  "build": {
+    "appId": "com.localcrm.app",
+    "productName": "LocalCRM",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron.js",
+      "server/**/*",
+      "client/build/**/*",
+      ".env",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    }
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "concurrently": "^8.0.0",
+    "electron": "40.0.0",
+    "electron-builder": "^24.0.0",
+    "electron-rebuild": "^3.2.9",
+    "nodemon": "^3.1.14",
+    "wait-on": "^7.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.0.0",
+    "better-sqlite3": "^12.6.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.0",
+    "express": "^4.18.0"
   }
 }
